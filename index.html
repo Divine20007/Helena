@@ -1583,6 +1583,153 @@ main.show{opacity:1}
   margin-bottom: 35px;
 }
 </style>
+<style id="polish-layer">
+/* =====================================================================
+   POLISH LAYER — additive only. Everything below sits AFTER the original
+   styles and only refines them. Delete this whole <style> block and the
+   site returns exactly to how it was.
+   ===================================================================== */
+
+/* ---------- global refinements ---------- */
+::selection{background:rgba(240,205,134,.28);color:#fff}
+html{scrollbar-width:thin;scrollbar-color:rgba(214,176,106,.5) #160a13}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#160a13}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,rgba(232,180,184,.55),rgba(214,176,106,.55));border-radius:99px;border:2px solid #160a13}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold-bright);outline-offset:4px}
+.section-title,.hero-title,.closing h3{text-wrap:balance}
+
+/* The original .reveal declared a translateY then immediately overrode it,
+   so sections only faded. This restores the intended rise. */
+.reveal{transform:translate3d(0,46px,0);transition:opacity 1.3s cubic-bezier(.2,.7,.2,1),transform 1.3s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{transform:translate3d(0,0,0)}
+
+/* children of revealed groups rise in one after another */
+@keyframes riseIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.reveal.in .reason,.reveal.in .track{animation:riseIn .95s cubic-bezier(.2,.8,.2,1) var(--d,0s) backwards}
+
+/* ---------- scroll progress ---------- */
+.scroll-progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:180;pointer-events:none;
+  background:linear-gradient(90deg,var(--rose-deep),var(--gold-bright),var(--amber));
+  box-shadow:0 0 14px rgba(240,205,134,.7);transform-origin:0 50%;transform:scaleX(0);transition:opacity .6s ease}
+body.locked .scroll-progress{opacity:0}
+
+/* ---------- hero aurora ---------- */
+.hero::before{content:"";position:absolute;inset:-4% -14% auto -14%;height:80%;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(42% 56% at 22% 40%,rgba(201,134,140,.30),transparent 70%),
+    radial-gradient(38% 50% at 78% 30%,rgba(242,167,107,.22),transparent 70%),
+    radial-gradient(34% 46% at 52% 74%,rgba(214,176,106,.16),transparent 70%);
+  animation:auroraDrift 24s ease-in-out infinite alternate;
+  translate:0 calc(var(--sy,0) * -0.07px)}
+@keyframes auroraDrift{0%{transform:translate3d(-2.5%,0,0) scale(1)}100%{transform:translate3d(3%,4%,0) scale(1.1)}}
+.hero-title em.gold-text{background-size:200% 100%;animation:goldFlow 9s ease-in-out infinite alternate}
+@keyframes goldFlow{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+
+/* ---------- headings ---------- */
+/* gradient sits on each word itself (not on the <em>) so it never fights the word animation */
+.section-title em .w{background:linear-gradient(110deg,var(--gold-bright) 0%,#fff1d4 45%,var(--amber) 70%,var(--rose) 100%);background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:goldFlow 8s ease-in-out infinite alternate}
+.section-head .eyebrow{display:inline-flex;align-items:center;gap:16px}
+.section-head .eyebrow::before,.section-head .eyebrow::after{content:"";width:30px;height:1px;flex:none;
+  background:linear-gradient(90deg,transparent,var(--gold));opacity:.7}
+.section-head .eyebrow::after{transform:scaleX(-1)}
+.section-head::after{content:"";display:block;width:0;height:1px;margin:30px auto 0;
+  background:linear-gradient(90deg,transparent,var(--gold-bright),transparent);transition:width 1.6s cubic-bezier(.2,.8,.2,1) .5s}
+.section-head.in::after{width:clamp(90px,16vw,150px)}
+@media (max-width:640px){.section-head .eyebrow::before,.section-head .eyebrow::after{display:none}}
+
+/* words in section titles lift in one by one (class added by script) */
+.section-head .js-split .w{display:inline-block}
+.section-head.reveal:not(.in) .js-split .w{opacity:0;transform:translateY(.55em);filter:blur(9px)}
+.section-head.reveal.in .js-split .w{opacity:1;transform:none;filter:blur(0);
+  transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1),filter 1s ease;
+  transition-delay:calc(var(--i,0) * 85ms + 140ms)}
+
+/* ---------- glass depth + cursor spotlight ---------- */
+.glass,.track{position:relative}
+.glass{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0) 38%),var(--glass)}
+.glass::after,.track::after,.reason::after,.letter::after,.timezone-widget::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .55s ease;
+  background:radial-gradient(440px circle at var(--mx,50%) var(--my,50%),rgba(240,205,134,.10),transparent 62%)}
+.glass:hover::after,.track:hover::after,.reason:hover::after,.letter:hover::after,.timezone-widget:hover::after{opacity:1}
+.track:has(.track-play.playing){border-color:rgba(240,205,134,.55);box-shadow:0 0 56px -18px rgba(240,205,134,.5)}
+.track-play.playing{animation:playPulse 2.2s ease-out infinite}
+@keyframes playPulse{0%{box-shadow:0 0 0 0 rgba(240,205,134,.5)}70%{box-shadow:0 0 0 16px rgba(240,205,134,0)}100%{box-shadow:0 0 0 0 rgba(240,205,134,0)}}
+
+/* ---------- buttons ---------- */
+.btn,.enter-btn{position:relative;overflow:hidden}
+.btn-primary::after,.enter-btn::after,#unlockBtn::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);transition:left .95s ease}
+.btn-primary:hover::after,.enter-btn:hover::after,#unlockBtn:hover::after{left:135%}
+.btn:active,.enter-btn:active{transform:scale(.98)}
+.ripple{position:absolute;border-radius:50%;pointer-events:none;background:rgba(255,255,255,.38);transform:scale(0);animation:rippleOut .75s ease-out forwards}
+@keyframes rippleOut{to{transform:scale(1);opacity:0}}
+
+/* ---------- small fixes / finish ---------- */
+@keyframes lockShake{0%,100%{transform:translateX(0)}18%{transform:translateX(-11px)}36%{transform:translateX(9px)}54%{transform:translateX(-6px)}72%{transform:translateX(4px)}}
+.voice-lock-box.shake{animation:lockShake .45s cubic-bezier(.36,.07,.19,.97) both,borderShimmer 4.5s ease-in-out infinite alternate}
+.wind-fill{background-size:220% 100%;animation:windShimmer 2.4s linear infinite}
+@keyframes windShimmer{to{background-position:-220% 0}}
+.timezone-widget .tz-time{font-variant-numeric:lining-nums tabular-nums}
+
+/* constellation tap effects canvas (drawn by the script, never blocks taps) */
+#starFx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;border-radius:28px}
+
+/* =====================================================================
+   LIVE AGE TICKER
+   ===================================================================== */
+.age-ticker{margin:60px auto 0;max-width:660px}
+.age-label{display:inline-flex;align-items:center;gap:12px;margin-bottom:24px;font-size:10px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.age-live{width:7px;height:7px;border-radius:50%;background:#ff6b81;animation:livePulse 2s ease-out infinite}
+@keyframes livePulse{0%{box-shadow:0 0 0 0 rgba(255,107,129,.6)}70%{box-shadow:0 0 0 11px rgba(255,107,129,0)}100%{box-shadow:0 0 0 0 rgba(255,107,129,0)}}
+.age-cells{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,1.8vw,16px)}
+.age-cell{position:relative;overflow:hidden;padding:20px 4px 16px;border-radius:20px;
+  background:linear-gradient(170deg,rgba(232,180,184,.11),rgba(35,16,31,.58));
+  border:1px solid var(--glass-border);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 22px 44px -26px rgba(0,0,0,.85);transition:border-color .8s ease,box-shadow .8s ease}
+.age-cell::before{content:"";position:absolute;top:0;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,var(--gold-bright),transparent);opacity:.55}
+.age-num{display:block;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(28px,5.6vw,48px);line-height:1;color:var(--ink);
+  font-variant-numeric:lining-nums tabular-nums;text-shadow:0 0 26px rgba(240,205,134,.28)}
+.age-cell:first-child .age-num{color:var(--gold-bright);text-shadow:0 0 30px rgba(240,205,134,.55)}
+.age-num.tick{animation:digitIn .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes digitIn{0%{opacity:0;transform:translateY(-40%);filter:blur(5px)}100%{opacity:1;transform:none;filter:blur(0)}}
+.age-unit{display:block;margin-top:11px;font-size:9px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);font-weight:500;opacity:.85}
+.age-bar{height:2px;border-radius:2px;background:rgba(232,180,184,.13);margin:20px 4px 0;overflow:hidden}
+.age-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rose-deep),var(--gold-bright));box-shadow:0 0 10px rgba(240,205,134,.8)}
+.age-caption{margin:20px 0 0;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(19px,2.4vw,24px);color:var(--ink-soft);line-height:1.4}
+.age-ticker.is-birthday .age-cell{border-color:rgba(240,205,134,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 44px -10px rgba(240,205,134,.4),0 22px 44px -26px rgba(0,0,0,.85)}
+.age-ticker.is-birthday .age-caption{color:var(--gold-bright);text-shadow:0 0 26px rgba(240,205,134,.4)}
+@media (max-width:420px){.age-unit{font-size:8px;letter-spacing:.16em}.age-cell{padding:16px 2px 13px;border-radius:16px}}
+
+/* =====================================================================
+   PARTY MATCH
+   ===================================================================== */
+.pm-lede{max-width:520px;margin:0 auto 28px;font-size:16px;text-align:center}
+.pm-hud{display:flex;justify-content:center;gap:clamp(20px,6vw,52px);margin-bottom:28px}
+.pm-hud div{display:flex;flex-direction:column;align-items:center;gap:7px}
+.pm-hud span{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.pm-hud b{font-family:'Cormorant Garamond',serif;font-size:clamp(24px,4.2vw,32px);font-weight:600;color:var(--ink);font-variant-numeric:lining-nums tabular-nums;min-width:3ch;line-height:1}
+.pm-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2vw,14px);max-width:440px;margin:0 auto;perspective:1000px}
+.pm-card{position:relative;aspect-ratio:1;padding:0;border:0;background:none;cursor:pointer;border-radius:16px;
+  animation:pmDeal .75s cubic-bezier(.2,.8,.2,1) var(--d,0s) backwards}
+@keyframes pmDeal{from{opacity:0;transform:translateY(20px) scale(.9)}to{opacity:1;transform:none}}
+.pm-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.8,.2,1)}
+.pm-card.flipped .pm-inner{transform:rotateY(180deg)}
+.pm-face{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center;justify-content:center}
+.pm-back{background:radial-gradient(circle at 30% 18%,rgba(232,180,184,.24),transparent 58%),linear-gradient(160deg,#3a162b,#1a0a15);
+  border:1px solid rgba(232,180,184,.28);box-shadow:inset 0 0 18px rgba(0,0,0,.5),0 12px 26px -14px rgba(0,0,0,.85);transition:border-color .35s ease,box-shadow .35s ease}
+.pm-card:hover .pm-back{border-color:rgba(240,205,134,.65);box-shadow:inset 0 0 18px rgba(0,0,0,.5),0 0 28px -4px rgba(240,205,134,.4)}
+.pm-back i{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:clamp(22px,5vw,32px);color:var(--gold-bright);opacity:.85;text-shadow:0 0 18px rgba(240,205,134,.55)}
+.pm-front{transform:rotateY(180deg);font-size:clamp(28px,7vw,42px);background:linear-gradient(160deg,#fbe9df,#f3c3a4 60%,#e8b4b8);
+  border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 14px 30px -14px rgba(242,167,107,.55)}
+.pm-card.matched{cursor:default;animation:pmPop .65s cubic-bezier(.2,.8,.2,1)}
+.pm-card.matched .pm-front{background:linear-gradient(160deg,#fff1cf,#f0cd86 60%,#f2a76b);box-shadow:0 0 0 1px rgba(240,205,134,.85),0 0 36px rgba(240,205,134,.6)}
+@keyframes pmPop{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+.pm-card.miss{animation:pmShake .5s ease}
+@keyframes pmShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.pm-card:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px}
+</style>
 </head>
 <body class="locked">
 
@@ -1628,6 +1775,19 @@ main.show{opacity:1}
     <p class="hero-sub reveal">
       We live on different continents. So I couldn't hand you a gift tonight. Instead, I built you a whole world. Scroll slowly. Touch everything. Stay a while.
     </p>
+    <!-- LIVE AGE TICKER (added) -->
+    <div class="age-ticker reveal" id="ageTicker">
+      <div class="age-label"><span class="age-live"></span>You, right now</div>
+      <div class="age-cells">
+        <div class="age-cell"><span class="age-num" data-u="years">–</span><span class="age-unit">years</span></div>
+        <div class="age-cell"><span class="age-num" data-u="days">–</span><span class="age-unit">days</span></div>
+        <div class="age-cell"><span class="age-num" data-u="hours">–</span><span class="age-unit">hours</span></div>
+        <div class="age-cell"><span class="age-num" data-u="mins">–</span><span class="age-unit">mins</span></div>
+        <div class="age-cell"><span class="age-num" data-u="secs">–</span><span class="age-unit">secs</span></div>
+      </div>
+      <div class="age-bar"><i id="ageBar"></i></div>
+      <p class="age-caption" id="ageCaption">Every second of it is yours.</p>
+    </div>
     <div class="scroll-cue reveal">
       <span>scroll</span>
       <span class="line"></span>
@@ -1808,6 +1968,30 @@ main.show{opacity:1}
           Whatever you just wished for, I hope it's already on its way. And I hope eighteen gives you a hundred small reasons to smile.
         </p>
         <button class="btn btn-ghost" id="relightBtn" type="button" style="margin-top:24px">Relight</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTY MATCH (added) -->
+  <section class="scene scene-narrow" id="partySection">
+    <div class="section-head reveal">
+      <div class="eyebrow">A little party game</div>
+      <h2 class="section-title">Party <em>match</em>.</h2>
+    </div>
+    <div class="glass reveal" style="text-align:center">
+      <p class="body-text pm-lede">Find all eight pairs. Take your time, there's no rush.</p>
+      <div class="pm-hud">
+        <div><span>moves</span><b id="pmMoves">0</b></div>
+        <div><span>time</span><b id="pmTime">0:00</b></div>
+        <div><span>best</span><b id="pmBest">—</b></div>
+      </div>
+      <div class="pm-grid" id="pmGrid"></div>
+      <div class="cake-done" id="pmWin" aria-live="polite">
+        <p class="serif">All matched. ✨</p>
+        <p class="body-text" id="pmWinLine" style="max-width:460px;margin:0 auto"></p>
+      </div>
+      <div class="cake-btns">
+        <button class="btn btn-ghost" id="pmReset" type="button">Shuffle</button>
       </div>
     </div>
   </section>
@@ -4174,6 +4358,408 @@ document.querySelectorAll('.reason').forEach(card => {
   card.addEventListener('mouseleave', () => {
     card.style.transform = '';
   });
+});
+
+})();
+</script>
+<script id="polish-js">
+/* =====================================================================
+   POLISH LAYER (JS) — separate from your original scripts.
+   Each feature is wrapped so that if one ever fails, the others and your
+   original site keep working. Delete this whole <script> to remove it.
+   ===================================================================== */
+(function(){
+'use strict';
+
+/* ---- the only things you might need to edit ---- */
+const HELENA = { year: 2008, month: 12, day: 1, tz: 'Asia/Jakarta' };   // her birthday + the timezone she lives in
+const PM_EMOJI = [['🎂','cake'],['🎁','gift'],['🎈','balloon'],['🎉','party popper'],['🥂','champagne'],['🌸','blossom'],['💌','love letter'],['🕯️','candle']];
+const PM_WIN_TEXT = 'Happy birthday again, Helena. 🎉';
+
+const $ = (s, el=document) => el.querySelector(s);
+const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fineHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+const safe = (name, fn) => { try { fn(); } catch(e){ console.error('[polish] ' + name + ' failed:', e); } };
+
+/* =====================================================================
+   1. LIVE AGE TICKER  (counts up from her birth, in HER timezone)
+   ===================================================================== */
+safe('ageTicker', function(){
+  const root = $('#ageTicker'); if (!root) return;
+  const nums = { years: $('[data-u="years"]', root), days: $('[data-u="days"]', root), hours: $('[data-u="hours"]', root), mins: $('[data-u="mins"]', root), secs: $('[data-u="secs"]', root) };
+  const bar = $('#ageBar'), caption = $('#ageCaption');
+  const fmt = new Intl.DateTimeFormat('en-US', { timeZone: HELENA.tz, hourCycle: 'h23', year:'numeric', month:'numeric', day:'numeric', hour:'numeric', minute:'numeric', second:'numeric' });
+  const last = {};
+
+  function parts(d){
+    const o = {};
+    fmt.formatToParts(d).forEach(p => { if (p.type !== 'literal') o[p.type] = +p.value; });
+    return o;
+  }
+  function set(key, value){
+    const el = nums[key]; if (!el) return;
+    const txt = String(value);
+    if (last[key] === txt) return;
+    el.textContent = txt;
+    if (last[key] !== undefined && !reduceMotion){
+      el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick');
+    }
+    last[key] = txt;
+  }
+  function update(){
+    const now = parts(new Date());
+    const nowMs = Date.UTC(now.year, now.month - 1, now.day, now.hour, now.minute, now.second);
+    let years = now.year - HELENA.year;
+    if (now.month < HELENA.month || (now.month === HELENA.month && now.day < HELENA.day)) years--;
+    years = Math.max(0, years);
+    const anchor = Date.UTC(HELENA.year + years, HELENA.month - 1, HELENA.day, 0, 0, 0);
+    const ms = Math.max(0, nowMs - anchor);
+    set('years', years);
+    set('days', Math.floor(ms / 864e5));
+    set('hours', Math.floor(ms / 36e5) % 24);
+    set('mins', Math.floor(ms / 6e4) % 60);
+    set('secs', Math.floor(ms / 1e3) % 60);
+
+    const isBirthday = now.month === HELENA.month && now.day === HELENA.day;
+    root.classList.toggle('is-birthday', isBirthday);
+    caption.textContent = isBirthday ? "It's today. 🎉 Every second of it is yours." : 'Every second of it is yours.';
+
+    if (bar){
+      const s = now.second;
+      if (s === 0){ bar.style.transition = 'none'; bar.style.width = '0%'; void bar.offsetWidth; }
+      bar.style.transition = 'width 1s linear';
+      bar.style.width = ((s + 1) / 60 * 100) + '%';
+    }
+  }
+  function loop(){ update(); setTimeout(loop, 1000 - (Date.now() % 1000) + 8); }
+  loop();
+});
+
+/* =====================================================================
+   2. SECTION TITLES — words lift in one by one
+   ===================================================================== */
+safe('wordSplit', function(){
+  $$('.section-title').forEach(title => {
+    if (title.classList.contains('js-split')) return;
+    let i = 0;
+    (function walk(node){
+      Array.from(node.childNodes).forEach(ch => {
+        if (ch.nodeType === 3){
+          const frag = document.createDocumentFragment();
+          ch.textContent.split(/(\s+)/).forEach(tok => {
+            if (!tok) return;
+            if (/^\s+$/.test(tok)) { frag.appendChild(document.createTextNode(' ')); return; }
+            if (!/[A-Za-z0-9À-ɏ]/.test(tok)) { frag.appendChild(document.createTextNode(tok)); return; }  // keep bare punctuation as text
+            const s = document.createElement('span');
+            s.className = 'w'; s.style.setProperty('--i', i++); s.textContent = tok;
+            frag.appendChild(s);
+          });
+          ch.replaceWith(frag);
+        } else if (ch.nodeType === 1 && ch.tagName !== 'BR') walk(ch);
+      });
+    })(title);
+    title.classList.add('js-split');
+  });
+});
+
+/* stagger index for cards that rise in together */
+safe('stagger', function(){
+  $$('.reasons-wrap .reason').forEach((el, i) => el.style.setProperty('--d', ((i % 4) * 90) + 'ms'));
+  $$('.playlist .track').forEach((el, i) => el.style.setProperty('--d', (i * 110) + 'ms'));
+});
+
+/* =====================================================================
+   3. SCROLL PROGRESS + HERO PARALLAX
+   ===================================================================== */
+safe('scrollFx', function(){
+  const bar = document.createElement('div');
+  bar.className = 'scroll-progress';
+  document.body.appendChild(bar);
+  const hero = $('.hero');
+  let ticking = false;
+  function frame(){
+    ticking = false;
+    const y = window.scrollY || document.documentElement.scrollTop || 0;
+    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    bar.style.transform = 'scaleX(' + clamp(y / max, 0, 1) + ')';
+    if (hero && y < 1600) hero.style.setProperty('--sy', Math.round(y));
+  }
+  window.addEventListener('scroll', () => { if (!ticking){ ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+  window.addEventListener('resize', frame);
+  frame();
+});
+
+/* =====================================================================
+   4. CURSOR SPOTLIGHT ON CARDS  +  BUTTON RIPPLE
+   ===================================================================== */
+safe('spotlight', function(){
+  if (!fineHover) return;
+  const sel = '.glass, .track, .reason, .letter, .timezone-widget';
+  let pending = null, raf = 0;
+  document.addEventListener('pointermove', e => {
+    const card = e.target && e.target.closest ? e.target.closest(sel) : null;
+    if (!card) return;
+    pending = { card, x: e.clientX, y: e.clientY };
+    if (!raf) raf = requestAnimationFrame(() => {
+      raf = 0;
+      if (!pending) return;
+      const r = pending.card.getBoundingClientRect();
+      pending.card.style.setProperty('--mx', (pending.x - r.left) + 'px');
+      pending.card.style.setProperty('--my', (pending.y - r.top) + 'px');
+    });
+  }, { passive: true });
+});
+
+safe('ripple', function(){
+  document.addEventListener('pointerdown', e => {
+    const btn = e.target && e.target.closest ? e.target.closest('.btn, .enter-btn, #unlockBtn, .magic-reply') : null;
+    if (!btn) return;
+    const r = btn.getBoundingClientRect();
+    const size = Math.max(r.width, r.height) * 2;
+    const dot = document.createElement('i');
+    dot.className = 'ripple';
+    dot.style.width = dot.style.height = size + 'px';
+    dot.style.left = (e.clientX - r.left - size / 2) + 'px';
+    dot.style.top = (e.clientY - r.top - size / 2) + 'px';
+    btn.appendChild(dot);
+    setTimeout(() => dot.remove(), 800);
+  }, { passive: true });
+});
+
+/* =====================================================================
+   5. CONSTELLATION — ripples + sparkles when she taps a star
+   (draws on its own canvas on top; reads the on-screen counter, so it never
+   touches the original star code)
+   ===================================================================== */
+safe('starFx', function(){
+  const wrap = $('.constellation-wrap'), cv = $('#starCanvas'), counter = $('#constCounter');
+  if (!wrap || !cv || !counter) return;
+  const fx = document.createElement('canvas');
+  fx.id = 'starFx';
+  wrap.appendChild(fx);
+  const ctx = fx.getContext('2d');
+  let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  function size(){
+    const r = cv.getBoundingClientRect();
+    if (!r.width) return;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = r.width; h = r.height;
+    fx.width = w * dpr; fx.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  if (window.ResizeObserver) new ResizeObserver(size).observe(cv);
+  window.addEventListener('resize', size);
+  size();
+
+  // same layout the original uses for the 8 stars
+  const HEART = [[.5,.85],[.25,.5],[.15,.25],[.35,.15],[.5,.35],[.65,.15],[.85,.25],[.75,.5]];
+  const rings = [], sparks = [];
+  let raf = 0, prevCount = 0;
+
+  function starPos(i){ const p = HEART[i]; return { x: p[0] * (w - 100) + 50, y: p[1] * (h - 100) + 50 }; }
+  function burstAt(x, y, count, hueBase){
+    const n = reduceMotion ? Math.ceil(count / 4) : count;
+    for (let i = 0; i < n; i++){
+      const a = Math.random() * Math.PI * 2, s = 0.6 + Math.random() * 2.8;
+      sparks.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 0, max: 45 + Math.random() * 40, hue: hueBase + Math.random() * 40, r: 0.8 + Math.random() * 1.8 });
+    }
+  }
+  function ripple(x, y, max, delay){ rings.push({ x, y, r: 6, max, life: -(delay || 0) }); }
+  function kick(){ if (!raf) raf = requestAnimationFrame(render); }
+
+  function render(){
+    raf = 0;
+    ctx.clearRect(0, 0, w, h);
+    ctx.globalCompositeOperation = 'lighter';
+    for (let i = rings.length - 1; i >= 0; i--){
+      const g = rings[i]; g.life++;
+      if (g.life < 0) continue;
+      const t = g.life / 70;
+      if (t >= 1){ rings.splice(i, 1); continue; }
+      const e = 1 - Math.pow(1 - t, 3);
+      ctx.beginPath();
+      ctx.arc(g.x, g.y, g.r + (g.max - g.r) * e, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(240,205,134,' + (0.55 * (1 - t)) + ')';
+      ctx.lineWidth = 2 - t * 1.4;
+      ctx.stroke();
+    }
+    for (let i = sparks.length - 1; i >= 0; i--){
+      const s = sparks[i]; s.life++;
+      if (s.life > s.max){ sparks.splice(i, 1); continue; }
+      s.x += s.vx; s.y += s.vy; s.vx *= 0.97; s.vy = s.vy * 0.97 + 0.012;
+      const a = 1 - s.life / s.max;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'hsla(' + s.hue + ',90%,72%,' + a + ')';
+      ctx.shadowColor = 'hsla(' + s.hue + ',90%,72%,.9)';
+      ctx.shadowBlur = 10;
+      ctx.fill();
+    }
+    ctx.shadowBlur = 0;
+    ctx.globalCompositeOperation = 'source-over';
+    if (rings.length || sparks.length) raf = requestAnimationFrame(render);
+    else ctx.clearRect(0, 0, w, h);
+  }
+
+  function onCount(){
+    const m = /(\d+)\s*\/\s*8/.exec(counter.textContent || '');
+    if (!m) return;
+    const n = +m[1];
+    if (n > prevCount && n >= 1 && n <= 8){
+      if (!w) size();
+      const p = starPos(n - 1);
+      ripple(p.x, p.y, 70, 0); ripple(p.x, p.y, 110, 8);
+      burstAt(p.x, p.y, n === 8 ? 90 : 26, 38);
+      if (n === 8){
+        ripple(w / 2, h / 2, Math.max(w, h) * .55, 10);
+        ripple(w / 2, h / 2, Math.max(w, h) * .8, 24);
+        burstAt(w / 2, h / 2, 70, 330);
+      }
+      kick();
+    }
+    prevCount = n;
+  }
+  new MutationObserver(onCount).observe(counter, { childList: true, characterData: true, subtree: true });
+  onCount();
+});
+
+/* =====================================================================
+   6. PARTY MATCH
+   ===================================================================== */
+safe('partyMatch', function(){
+  const grid = $('#pmGrid'); if (!grid) return;
+  const movesEl = $('#pmMoves'), timeEl = $('#pmTime'), bestEl = $('#pmBest'), winEl = $('#pmWin'), winLine = $('#pmWinLine'), resetBtn = $('#pmReset');
+  const BEST_KEY = 'helena-pm-best';
+  let best = null;
+  try { const v = localStorage.getItem(BEST_KEY); if (v) best = +v || null; } catch(e){}
+
+  let first = null, lock = false, moves = 0, matched = 0, secs = 0, timer = null;
+
+  /* little bell sounds — own audio context, created on her first tap */
+  let ac = null;
+  function ctx(){
+    if (!ac){ const AC = window.AudioContext || window.webkitAudioContext; if (AC) ac = new AC(); }
+    if (ac && ac.state === 'suspended') ac.resume().catch(() => {});
+    return ac;
+  }
+  function bell(freq, dur, vol){
+    const c = ctx(); if (!c) return;
+    const t = c.currentTime;
+    [['sine', freq, 1], ['triangle', freq * 2, 0.22]].forEach(([type, f, k]) => {
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = type; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(vol * k, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(c.destination);
+      o.start(t); o.stop(t + dur + 0.05);
+    });
+  }
+
+  function fmt(s){ return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+  function showBest(){ bestEl.textContent = best ? best + ' moves' : '—'; }
+  function shuffle(a){ for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+  function startTimer(){
+    if (timer) return;
+    timer = setInterval(() => {
+      const paused = document.getElementById('whisperTakeover') && document.getElementById('whisperTakeover').classList.contains('show');
+      if (paused) return;
+      secs++; timeEl.textContent = fmt(secs);
+    }, 1000);
+  }
+  function stopTimer(){ clearInterval(timer); timer = null; }
+
+  function build(){
+    stopTimer();
+    first = null; lock = false; moves = 0; matched = 0; secs = 0;
+    movesEl.textContent = '0'; timeEl.textContent = '0:00';
+    winEl.classList.remove('show');
+    grid.innerHTML = '';
+    shuffle([].concat(PM_EMOJI, PM_EMOJI)).forEach((pair, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'pm-card'; b.dataset.k = pair[1];
+      b.setAttribute('aria-label', 'Hidden card ' + (i + 1));
+      b.style.setProperty('--d', (i * 38) + 'ms');
+      b.innerHTML = '<span class="pm-inner"><span class="pm-face pm-back"><i>H</i></span><span class="pm-face pm-front">' + pair[0] + '</span></span>';
+      b.addEventListener('click', () => flip(b, pair[1]));
+      grid.appendChild(b);
+    });
+  }
+
+  function flip(b, name){
+    if (lock || b.classList.contains('flipped') || b.classList.contains('matched')) return;
+    startTimer();
+    bell(520 + Math.random() * 120, 0.35, 0.035);
+    b.classList.add('flipped');
+    b.setAttribute('aria-label', name);
+    if (!first){ first = b; return; }
+
+    moves++; movesEl.textContent = moves;
+    const a = first; first = null;
+    if (a.dataset.k === b.dataset.k){
+      setTimeout(() => {
+        a.classList.add('matched'); b.classList.add('matched');
+        bell(784, 0.7, 0.05); setTimeout(() => bell(1047, 0.8, 0.045), 90);
+        matched++;
+        if (matched === PM_EMOJI.length) win();
+      }, 420);
+    } else {
+      lock = true;
+      setTimeout(() => { a.classList.add('miss'); b.classList.add('miss'); }, 380);
+      setTimeout(() => {
+        [a, b].forEach((c, k) => { c.classList.remove('flipped', 'miss'); c.setAttribute('aria-label', 'Hidden card'); });
+        lock = false;
+      }, 950);
+    }
+  }
+
+  function win(){
+    stopTimer();
+    if (!best || moves < best){ best = moves; try { localStorage.setItem(BEST_KEY, String(best)); } catch(e){} }
+    showBest();
+    winLine.textContent = 'All eight pairs, in ' + moves + ' moves and ' + fmt(secs) + '. ' + PM_WIN_TEXT;
+    winEl.classList.add('show');
+    [523, 659, 784, 1047, 1318].forEach((f, i) => setTimeout(() => bell(f, 1.1, 0.05), i * 130));
+    const r = grid.getBoundingClientRect();
+    confettiBurst(r.left + r.width / 2, r.top + r.height / 2, 90);
+  }
+
+  /* one shared loop for all the confetti pieces */
+  const cols = ['#f0cd86','#f2a76b','#e8b4b8','#f3c3a4','#c9868c','#d6b06a'];
+  const bits = []; let cRaf = 0;
+  function confettiBurst(cx, cy, n){
+    if (reduceMotion) n = Math.min(n, 20);
+    for (let i = 0; i < n; i++){
+      const el = document.createElement('div');
+      el.className = 'confetti';
+      const c = cols[(Math.random() * cols.length) | 0];
+      el.style.left = cx + 'px'; el.style.top = cy + 'px';
+      el.style.background = c; el.style.color = c;
+      el.style.borderRadius = Math.random() < 0.5 ? '50%' : '2px';
+      document.body.appendChild(el);
+      const a = Math.random() * Math.PI * 2, s = Math.random() * 8 + 3;
+      bits.push({ el, x: 0, y: 0, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 5, rot: Math.random() * 360, vr: (Math.random() - 0.5) * 20, life: 0 });
+    }
+    if (!cRaf) cRaf = requestAnimationFrame(stepBits);
+  }
+  function stepBits(){
+    cRaf = 0;
+    for (let i = bits.length - 1; i >= 0; i--){
+      const p = bits[i]; p.life++;
+      p.x += p.vx; p.y += p.vy; p.vy += 0.28; p.vx *= 0.99; p.rot += p.vr;
+      p.el.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px) rotate(' + p.rot + 'deg)';
+      p.el.style.opacity = String(1 - p.life / 100);
+      if (p.life >= 100){ p.el.remove(); bits.splice(i, 1); }
+    }
+    if (bits.length) cRaf = requestAnimationFrame(stepBits);
+  }
+
+  resetBtn.addEventListener('click', build);
+  showBest();
+  build();
 });
 
 })();
